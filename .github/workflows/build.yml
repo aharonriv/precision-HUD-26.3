@@ -22,7 +22,7 @@ jobs:
           gradle-version: 'current'
 
       - name: Extract project
-        run: unzip -o dream-hud-fabric-26.3.zip -d project
+        run: unzip -o dream-hud-v2.zip -d project
 
       - name: Build mod
         run: |
