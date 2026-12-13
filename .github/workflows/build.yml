@@ -8,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
@@ -24,6 +23,15 @@ jobs:
       - name: Extract project
         run: unzip -o dream-hud-v2.zip -d project
 
+      - name: Fix key mappings
+        run: |
+          find project -name '*.java' -exec sed -i \
+            -e 's/client.keybinding.v1/client.keymapping.v1/g' \
+            -e 's/KeyBindingHelper/KeyMappingHelper/g' \
+            -e 's/registerKeyBinding/registerKeyMapping/g' \
+            -e 's/,72,/,com.mojang.blaze3d.platform.InputConstants.KEY_H,/g' \
+            -e 's/,74,/,com.mojang.blaze3d.platform.InputConstants.KEY_J,/g' {} +
+
       - name: Build mod
         run: |
           BUILD_FILE=$(find project -name build.gradle -o -name build.gradle.kts | head -n 1)
@@ -32,6 +40,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Dream-HUD
+          name: Dream-HUD-v2
           path: project/**/build/libs/*.jar
           if-no-files-found: error
